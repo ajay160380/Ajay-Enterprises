@@ -69,6 +69,22 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
+
+              <div className="flex items-start gap-5">
+                <div className="w-12 h-12 rounded bg-[rgba(255,255,255,0.05)] border border-[rgba(255,255,255,0.1)] flex items-center justify-center shrink-0">
+                  <svg className="w-5 h-5 text-rust" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.242-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-heading text-[rgba(255,255,255,0.5)] text-[11px] font-bold tracking-widest uppercase mb-1">Store Location</p>
+                  <a href="https://maps.app.goo.gl/Z3zXq9BBhrQEunEE6" target="_blank" rel="noopener noreferrer" className="font-heading text-xl font-bold hover:text-rust transition-colors leading-tight block">
+                    Gorakhpur, Uttar Pradesh<br/>
+                    <span className="text-sm text-[rgba(255,255,255,0.6)] font-body font-normal hover:underline">View on Google Maps &rarr;</span>
+                  </a>
+                </div>
+              </div>
             </div>
             
             {/* Subtle architectural overlay */}
