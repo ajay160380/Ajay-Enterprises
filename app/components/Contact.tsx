@@ -6,7 +6,7 @@ export default function Contact() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     
-    const formData = new FormData(e.currentTarget);
+    const formData = new FormData(e.target as HTMLFormElement);
     const name = formData.get("name")?.toString() || "";
     const phone = formData.get("phone")?.toString() || "";
     const type = formData.get("type")?.toString() || "";
@@ -16,7 +16,7 @@ export default function Contact() {
     const encodedMessage = encodeURIComponent(message);
     
     // Redirect to WhatsApp with pre-filled message
-    window.open(`https://wa.me/916386616267?text=${encodedMessage}`, "_blank");
+    window.location.href = `https://wa.me/916386616267?text=${encodedMessage}`;
   };
 
   return (
