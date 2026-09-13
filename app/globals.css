@@ -1,143 +1,358 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════
+   AJAY ENTERPRISES — INDUSTRIAL DESIGN SYSTEM
+   Light theme · Sharp corners · Ruled lines
+   ══════════════════════════════════════════ */
+
 :root {
-  --charcoal: #1C1C1E;
-  --steel: #8E9196;
-  --off-white: #EDEAE3;
-  --rust: #A6431F;
-  --amber: #E8A33D;
-  --charcoal-light: #2C2C2F;
+  /* ── Core Palette ── */
+  --bg:          #EDEAE3;   /* warm off-white */
+  --fg:          #1C1C1E;   /* charcoal */
+  --charcoal:    #1C1C1E;
+  --steel:       #8E9196;   /* brushed steel grey */
+  --rust:        #A6431F;   /* oxidized iron accent */
+  --amber:       #E8A33D;   /* safety-signage amber — very sparing */
+  --off-white:   #EDEAE3;
+  --panel:       #E3DFD7;   /* slightly darker than bg, for cards */
+  --panel-dark:  #1C1C1E;   /* dark section panels */
+
+  /* ── Semantic Aliases ── */
+  --text-primary:   #1C1C1E;
+  --text-secondary: #5A5A5E;
+  --text-muted:     #8E9196;
+  --text-on-dark:   #EDEAE3;
+  --border:         #C8C5BC;  /* warm grey rule */
+  --border-dark:    #3A3A3C;  /* rules on dark bg */
+
+  /* ── Spacing Scale (px) ── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 16px;
+  --sp-4: 24px;
+  --sp-5: 32px;
+  --sp-6: 48px;
+  --sp-7: 64px;
+  --sp-8: 96px;
 }
 
 @theme {
-  --color-charcoal: var(--charcoal);
-  --color-steel: var(--steel);
-  --color-off-white: var(--off-white);
-  --color-rust: var(--rust);
-  --color-amber: var(--amber);
-  --color-charcoal-light: var(--charcoal-light);
-  --color-white: #ffffff;
-  --color-black: #000000;
-  --color-transparent: transparent;
-  --font-heading: var(--font-barlow-condensed), system-ui, sans-serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --color-bg:           var(--bg);
+  --color-fg:           var(--fg);
+  --color-charcoal:     var(--charcoal);
+  --color-steel:        var(--steel);
+  --color-rust:         var(--rust);
+  --color-amber:        var(--amber);
+  --color-off-white:    var(--off-white);
+  --color-panel:        var(--panel);
+  --color-panel-dark:   var(--panel-dark);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted:   var(--text-muted);
+  --color-text-on-dark: var(--text-on-dark);
+  --color-border:       var(--border);
+  --color-border-dark:  var(--border-dark);
+
+  --font-heading: var(--font-heading), system-ui, sans-serif;
+  --font-body: var(--font-body), system-ui, sans-serif;
 }
 
-/* ── Base ── */
+/* ══════════════════════════════════════════
+   BASE STYLES
+   ══════════════════════════════════════════ */
+
 html {
-  scroll-behavior: smooth;
-  background-color: var(--off-white);
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
 body {
-  background-color: var(--off-white);
-  color: var(--charcoal);
+  background-color: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.65;
+  font-size: 16px;
 }
 
-/* ── Clean Typography ── */
+/* Removed hardcoded section styles to allow Tailwind and Lenis to control padding and scroll offsets */
+
+/* ══════════════════════════════════════════
+   TYPOGRAPHY
+   Headlines: Barlow Condensed, tight tracking
+   Body: Inter, comfortable reading
+   ══════════════════════════════════════════ */
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), system-ui, sans-serif;
-  text-transform: uppercase;
   font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* Hero headline */
+.headline-hero {
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--off-white);
+}
+
+/* Section headings */
+.headline-section {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Sub headings */
+.headline-sub {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Eyebrow — used sparingly, not on every section */
+.eyebrow {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rust);
+}
+
+/* Body sizes */
+.body-lg {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.body-sm {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ══════════════════════════════════════════
+   STRUCTURAL MOTIFS
+   Thin ruled lines, corner rivets, texture
+   ══════════════════════════════════════════ */
+
+/* Horizontal ruled line — engineering drawing feel */
+.rule {
+  height: 1px;
+  background: var(--border);
+  border: none;
   margin: 0;
 }
 
-.text-hero {
-  font-size: clamp(3rem, 5vw, 4.5rem);
-  line-height: 1.1;
-  letter-spacing: 0.02em;
+.rule-dark {
+  height: 1px;
+  background: var(--border-dark);
+  border: none;
+  margin: 0;
 }
 
-.text-section-title {
-  font-size: clamp(2rem, 3vw, 3rem);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+/* Thin vertical accent bar — used next to quotes/content */
+.accent-bar {
+  width: 3px;
+  background: var(--rust);
+  flex-shrink: 0;
 }
 
-.text-body-clean {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  font-weight: 400;
-  color: var(--charcoal-light);
+/* Fine-grain industrial texture for dark sections */
+.texture-industrial {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* ── Clean UI Elements ── */
-.clean-shadow {
-  box-shadow: 0 10px 30px -5px rgba(28, 28, 30, 0.08),
-              0 4px 10px -3px rgba(28, 28, 30, 0.04);
+/* Light texture for off-white sections */
+.texture-light {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231C1C1E' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
-.clean-card {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(142, 145, 150, 0.2);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
+/* ══════════════════════════════════════════
+   BUTTONS — Square, Industrial
+   ══════════════════════════════════════════ */
 
-.clean-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 20px 40px -10px rgba(28, 28, 30, 0.12),
-              0 8px 16px -4px rgba(28, 28, 30, 0.06);
-}
-
-/* ── Standard Buttons ── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
-  background-color: var(--charcoal);
-  color: #FFFFFF;
-  font-family: var(--font-heading);
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--rust);
+  color: var(--off-white);
+  font-family: var(--font-heading), system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: 0.05em;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  border: 2px solid var(--charcoal);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--rust);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .btn-primary:hover {
-  background-color: var(--rust);
-  border-color: var(--rust);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px -5px rgba(166, 67, 31, 0.3);
+  background: #8B3518;
+  border-color: #8B3518;
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
 }
 
 .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
-  background-color: transparent;
-  color: var(--charcoal);
-  font-family: var(--font-heading);
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-heading), system-ui, sans-serif;
   font-weight: 700;
-  font-size: 1.125rem;
-  letter-spacing: 0.05em;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  border: 2px solid var(--charcoal);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid var(--steel);
+  transition: border-color 0.2s, color 0.2s;
+  cursor: pointer;
+  text-decoration: none;
 }
 
 .btn-outline:hover {
-  background-color: var(--charcoal);
-  color: #FFFFFF;
+  border-color: var(--fg);
+  color: var(--fg);
 }
 
-/* ── Scrollbar ── */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--off-white); }
-::-webkit-scrollbar-thumb { background: var(--steel); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--charcoal); }
+.btn-outline:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 3px;
+}
+
+/* Outline variant for dark backgrounds */
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--off-white);
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid rgba(237, 234, 227, 0.4);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-outline-light:hover {
+  border-color: var(--off-white);
+  background: rgba(237, 234, 227, 0.08);
+}
+
+.btn-outline-light:focus-visible {
+  outline: 2px solid var(--off-white);
+  outline-offset: 3px;
+}
+
+/* WhatsApp-green CTA */
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 2px solid #25D366;
+  transition: background 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-whatsapp:hover {
+  background: #1da851;
+  border-color: #1da851;
+}
+
+/* ══════════════════════════════════════════
+   FORM INPUTS
+   ══════════════════════════════════════════ */
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s;
+}
+
+.input-field::placeholder {
+  color: var(--steel);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--rust);
+}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+   ══════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--steel); }
+::-webkit-scrollbar-thumb:hover { background: var(--rust); }
 
 ::selection {
   background: var(--rust);
   color: var(--off-white);
+}
+
+/* ══════════════════════════════════════════
+   FOCUS STATES (Accessibility)
+   ══════════════════════════════════════════ */
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════
+   UTILITY
+   ══════════════════════════════════════════ */
+
+/* Prevent mobile bottom bar overlap */
+.pb-mobile-bar {
+  padding-bottom: 72px;
+}
+
+@media (min-width: 768px) {
+  .pb-mobile-bar {
+    padding-bottom: 0;
+  }
 }
