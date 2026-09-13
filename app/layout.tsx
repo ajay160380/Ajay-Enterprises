@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   verification: {
-    google: "sFtgIEX5i8IK0Cide2nYQNE1KUVfPYHzbGTyLXMuGB4",
+    google: "zxn8-dEedt_pfB_gPzh5D0-dzEqF0A23irvi_d-AYPY",
   },
 };
 
