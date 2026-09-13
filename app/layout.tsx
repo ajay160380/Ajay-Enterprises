@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import WhatsAppFAB from "./components/WhatsAppFAB";
+import AiChat from "./components/AiChat";
+import SmoothScroll from "./components/SmoothScroll";
 
 const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+  variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
 const inter = Inter({
-  variable: "--font-inter",
+  variable: "--font-body",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
@@ -89,7 +91,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -143,8 +145,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="min-h-full flex flex-col antialiased">
-        {children}
-        <WhatsAppFAB />
+        <SmoothScroll>
+          {children}
+          <WhatsAppFAB />
+          <AiChat />
+        </SmoothScroll>
       </body>
     </html>
   );
