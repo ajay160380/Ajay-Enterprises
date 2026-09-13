@@ -1,52 +1,66 @@
+"use client";
+
 import Image from "next/image";
 
 export default function About() {
   return (
-    <section id="about" className="py-24 bg-white border-b border-steel/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          
-          {/* Left: Clean Image */}
-          <div className="w-full lg:w-5/12">
-            <div className="relative aspect-square w-full rounded-2xl overflow-hidden clean-shadow border border-steel/10">
+    <section id="about" className="py-16 lg:py-24 bg-panel relative overflow-hidden">
+      <div className="absolute inset-0 texture-light pointer-events-none" />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-20 items-start">
+          {/* Left: Story — 60% */}
+          <div className="w-full lg:w-7/12">
+            <span className="eyebrow block mb-4">Our Story</span>
+            <h2 className="headline-section text-charcoal mb-8">
+              Three Decades of<br />Building Trust
+            </h2>
+
+            <div className="space-y-5 text-text-secondary font-body body-lg leading-relaxed mb-10">
+              <p>
+                Established over three decades ago, Ajay Enterprises started with a simple mission: to provide the people of Gorakhpur with structural fabrication they can trust with their lives and businesses.
+              </p>
+              <p>
+                Today, we have expanded our expertise from heavy iron gates and structural steel to modern aluminium profiles and frameless glass facades. Whether it&apos;s a massive industrial warehouse shed or an elegant balcony railing for a new home, our commitment to precision, strength, and durability remains unmatched.
+              </p>
+            </div>
+
+            {/* Pull quote — editorial accent */}
+            <div className="flex gap-4 py-6 border-t border-b border-border">
+              <div className="accent-bar h-auto self-stretch" />
+              <blockquote className="font-heading text-xl lg:text-2xl font-700 text-charcoal leading-snug tracking-tight">
+                Every weld, every joint, every cut — executed with the precision our customers have relied on for 30 years.
+              </blockquote>
+            </div>
+
+            {/* Material capabilities — inline, not cards */}
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {["Iron", "Steel", "Glass", "Aluminium"].map((mat) => (
+                <div key={mat} className="text-center py-3 border border-border">
+                  <span className="font-heading text-sm font-700 uppercase tracking-[0.12em] text-charcoal">
+                    {mat}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Image — 40%, slightly overflows */}
+          <div className="w-full lg:w-5/12 relative">
+            <div className="relative aspect-[3/4] w-full lg:translate-x-4 overflow-hidden">
               <Image
-                src="/images/hero.jpg"
-                alt="Ajay Enterprises Workshop"
+                src="/images/gallery-steel-structure.jpg"
+                alt="Ajay Enterprises workshop and fabrication"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"
               />
             </div>
+            {/* Caption below image */}
+            <p className="mt-3 text-text-muted font-body text-xs tracking-wide uppercase lg:translate-x-4">
+              Heavy steel fabrication — Ajay Enterprises Workshop
+            </p>
           </div>
-
-          {/* Right: Clean Text Block */}
-          <div className="w-full lg:w-7/12">
-            <div className="mb-8">
-              <span className="font-heading text-rust text-sm font-bold tracking-widest uppercase block mb-2">Our Story</span>
-              <h2 className="text-section-title text-charcoal">30+ Years of Trust</h2>
-              <div className="h-1 w-16 bg-charcoal rounded-full mt-4" />
-            </div>
-
-            <div className="space-y-6">
-              <p className="text-body-clean">
-                Ajay Enterprises has been part of Gorakhpur&apos;s building story for over three decades. What started as a small iron and steel supply shop has grown into a trusted name for premium custom metalwork across the entire region.
-              </p>
-              <p className="text-body-clean">
-                We work with iron, steel, glass, and aluminium — from raw material supply to finished fabrication. Whether it&apos;s residential gates, modern window frames, elegant glass railings, or heavy structural work, if it involves metal, we engineer it with precision.
-              </p>
-              <p className="text-body-clean">
-                As a family-run business, the people taking your requirements are the ones directly overseeing the craftsmanship. This hands-on approach has helped us build long-lasting relationships with homeowners, builders, and contractors not just in Gorakhpur, but across numerous surrounding districts and cities. Wherever quality is needed, our team delivers.
-              </p>
-              
-              <div className="bg-off-white p-6 rounded-xl border border-steel/20 mt-8">
-                <p className="font-heading text-charcoal text-xl font-bold tracking-wide">
-                  We don&apos;t just sell materials. We build things that last.
-                </p>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>

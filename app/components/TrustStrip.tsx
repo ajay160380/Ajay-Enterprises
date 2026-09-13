@@ -1,24 +1,41 @@
 export default function TrustStrip() {
   return (
-    <section className="bg-charcoal text-white border-y-4 border-rust relative z-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[rgba(255,255,255,0.1)]">
-          
-          <div className="flex flex-col items-center justify-center text-center py-10 sm:py-12">
-            <span className="font-heading text-5xl font-black text-white mb-2 tracking-tight">30+</span>
-            <span className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-rust">Years of Excellence</span>
+    <section className="bg-charcoal relative z-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row items-stretch">
+          {/* 30+ Years */}
+          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:pr-8">
+            <span className="font-heading text-3xl lg:text-4xl font-800 text-off-white tracking-tight leading-none">
+              30+
+            </span>
+            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-steel leading-tight">
+              Years of<br />Excellence
+            </span>
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center py-10 sm:py-12">
-            <span className="font-heading text-5xl font-black text-white mb-2 tracking-tight">4</span>
-            <span className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-rust">Core Materials Expert</span>
+          {/* Divider */}
+          <div className="hidden sm:block w-px bg-border-dark self-stretch" />
+          <div className="sm:hidden h-px bg-border-dark" />
+
+          {/* Custom Fabrication */}
+          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:px-8">
+            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-off-white leading-tight">
+              Custom Fabrication<br />
+              <span className="text-steel">Iron · Steel · Glass · Aluminium</span>
+            </span>
           </div>
 
-          <div className="flex flex-col items-center justify-center text-center py-10 sm:py-12">
-            <span className="font-heading text-3xl font-black text-white mb-2 tracking-tight uppercase">GKP &bull; KUS &bull; DEO</span>
-            <span className="font-heading text-[11px] font-bold uppercase tracking-[0.2em] text-rust">Dedicated Service Areas</span>
-          </div>
+          {/* Divider */}
+          <div className="hidden sm:block w-px bg-border-dark self-stretch" />
+          <div className="sm:hidden h-px bg-border-dark" />
 
+          {/* Districts Served */}
+          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:pl-8">
+            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-off-white leading-tight">
+              Serving<br />
+              <span className="text-amber">Gorakhpur · Kushinagar · Deoria</span>
+            </span>
+          </div>
         </div>
       </div>
     </section>

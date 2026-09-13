@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import TrustStrip from "./components/TrustStrip";
 import Services from "./components/Services";
 import Process from "./components/Process";
+import WhyChooseUs from "./components/WhyChooseUs";
 import About from "./components/About";
 import Gallery from "./components/Gallery";
 import Testimonials from "./components/Testimonials";
@@ -15,11 +16,12 @@ export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main className="pb-mobile-bar">
         <Hero />
         <TrustStrip />
         <Services />
         <Process />
+        <WhyChooseUs />
         <About />
         <Gallery />
         <Testimonials />
