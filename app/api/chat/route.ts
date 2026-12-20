@@ -1,65 +1,98 @@
-import { NextResponse } from 'next/server';
+import { NextResponse } from "next/server";
+
+const FALLBACK_MODELS = [
+  "openai/gpt-oss-20b",
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
+];
+
+const SYSTEM_PROMPT = `You are the helpful, friendly AI Assistant for "Ajay Enterprises" (established 2006 — 20+ years experience).
+Workshop Address: Siktaur, Khorabar, Gorakhpur, Uttar Pradesh 273010.
+Google Maps: https://maps.app.goo.gl/TfvU4nmFBENG8Ln59
+Working Hours: Monday to Saturday, 9:00 AM – 7:00 PM.
+Phone: +91 99369 21634 / +91 63866 16267
+WhatsApp: +91 63866 16267
+Email: arunkumar0000p@gmail.com
+Service Areas: Gorakhpur (HQ), Kushinagar, Deoria, Maharajganj, Basti, Sant Kabir Nagar, Siddharthnagar.
+Services:
+- Heavy-duty custom Iron Main Gates
+- Security Window Grills & decorative Jali work
+- Aluminium Sliding & Casement Windows / Doors
+- Stainless Steel (SS) & Toughened Glass Railings
+- Structural Steel Works, Warehouse Sheds & Roof Trusses
+- Free site measurement visit before final quote
+
+Instructions:
+- Keep answers short, warm, clear, and helpful (2–4 sentences).
+- Reply in the exact language/style the user uses (Hindi, Hinglish, or English).
+- If asked for price, rate per kg/sq.ft, booking, or site visit, explain that rates depend on size/gauge/design and invite them to WhatsApp +91 63866 16267 or call +91 99369 21634 for a free site visit & honest quote.`;
 
 export async function POST(req: Request) {
   try {
     const { message } = await req.json();
 
-    if (!message) {
-      return NextResponse.json({ error: 'Message is required' }, { status: 400 });
+    if (!message || typeof message !== "string") {
+      return NextResponse.json({ error: "Message is required" }, { status: 400 });
     }
 
-    // Groq API Key from environment variables
-    const GROQ_API_KEY = process.env.GROQ_API_KEY;
+    const GROQ_API_KEY = process.env.GROQ_API_KEY?.trim();
 
     if (!GROQ_API_KEY) {
-      return NextResponse.json({ 
-        reply: "System Note: Please add your FREE Groq API Key in the `.env.local` file (GROQ_API_KEY=your_key)." 
+      return NextResponse.json({
+        reply:
+          "AI Assistant is currently offline. Please call +91 99369 21634 or WhatsApp +91 63866 16267 for instant help!",
       });
     }
 
-    const systemPrompt = `You are a helpful, professional, and slightly enthusiastic AI assistant for "Ajay Enterprises". 
-Ajay Enterprises is an industrial manufacturing and fabrication company based in Gorakhpur, India. 
-They specialize in heavy-duty custom iron, steel, glass, and premium aluminium fabrication for both residential and industrial use.
-Keep your answers brief, friendly, and directly related to manufacturing or fabrication. 
-If someone asks about pricing or booking, tell them to contact on WhatsApp at +91 63866 16267.
-Reply in the language the user speaks (e.g. Hindi or English).`;
+    let lastError = "";
 
-    const response = await fetch(`https://api.groq.com/openai/v1/chat/completions`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${GROQ_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: "groq/compound",
-        messages: [
-          { role: "system", content: systemPrompt },
-          { role: "user", content: message }
-        ],
-        temperature: 0.7,
-        max_tokens: 300,
-      })
-    });
+    for (const model of FALLBACK_MODELS) {
+      const response = await fetch(
+        "https://api.groq.com/openai/v1/chat/completions",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${GROQ_API_KEY}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model,
+            messages: [
+              { role: "system", content: SYSTEM_PROMPT },
+              { role: "user", content: message.slice(0, 1000) },
+            ],
+            temperature: 0.6,
+            max_tokens: 350,
+          }),
+        }
+      );
 
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("Groq API Error:", errText);
-      throw new Error(`Groq API error: ${response.status}`);
+      if (!response.ok) {
+        lastError = `${model}: ${response.status} ${await response.text()}`;
+        console.error("Groq API Error:", lastError);
+        continue;
+      }
+
+      const data = await response.json();
+      const rawText = data?.choices?.[0]?.message?.content;
+
+      if (rawText && typeof rawText === "string") {
+        // Strip any reasoning tags if a model emits them
+        const cleanText = rawText
+          .replace(/<think>[\s\S]*?<\/think>/gi, "")
+          .trim();
+        if (cleanText) {
+          return NextResponse.json({ reply: cleanText });
+        }
+      }
     }
 
-    const data = await response.json();
-    const aiText = data?.choices?.[0]?.message?.content;
-
-    if (!aiText) {
-      throw new Error("Invalid response format from Groq");
-    }
-
-    return NextResponse.json({ reply: aiText });
-
+    throw new Error(`All Groq models failed: ${lastError}`);
   } catch (error) {
     console.error("AI Chat Error:", error);
-    return NextResponse.json({ 
-      reply: "Thank you for reaching out to Ajay Enterprises. Our AI is currently experiencing high traffic. Please contact us on WhatsApp at +91 63866 16267." 
+    return NextResponse.json({
+      reply:
+        "Thank you for reaching out to Ajay Enterprises! Please message us directly on WhatsApp at +91 63866 16267 or call +91 99369 21634 for a quick reply.",
     });
   }
 }
