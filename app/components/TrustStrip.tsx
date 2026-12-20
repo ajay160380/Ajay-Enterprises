@@ -1,41 +1,59 @@
+"use client";
+
+import { CountUp } from "./MotionPrimitives";
+
+const STATS = [
+  { value: 20, suffix: "+", label: "Years Experience" },
+  { value: 1000, suffix: "+", label: "Projects Delivered" },
+  { value: 7, suffix: "+", label: "Cities Served" },
+  { value: 100, suffix: "%", label: "Custom Fabrication" },
+];
+
+const TICKER_ITEMS = [
+  "Iron Main Gates",
+  "Security Grills & Jali",
+  "Structural Steel Sheds",
+  "Aluminium Sliding Windows",
+  "Toughened Glass Railings",
+  "Stainless Steel Railings",
+  "Glass Partitions & Doors",
+  "Commercial Fabrication",
+  "Free Site Measurement",
+];
+
 export default function TrustStrip() {
   return (
-    <section className="bg-charcoal relative z-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-stretch">
-          {/* 30+ Years */}
-          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:pr-8">
-            <span className="font-heading text-3xl lg:text-4xl font-800 text-off-white tracking-tight leading-none">
-              30+
-            </span>
-            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-steel leading-tight">
-              Years of<br />Excellence
-            </span>
-          </div>
+    <section className="relative z-20 bg-obsidian border-y border-white/10">
+      {/* Animated Stats Row */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
+          {STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="py-7 lg:py-9 px-4 sm:px-8 text-center lg:text-left flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4"
+            >
+              <span className="font-heading text-4xl sm:text-5xl font-800 text-transparent bg-clip-text bg-gradient-to-b from-white to-white/65 tracking-tight leading-none">
+                <CountUp target={stat.value} suffix={stat.suffix} />
+              </span>
+              <span className="font-heading text-[11px] sm:text-xs font-700 uppercase tracking-[0.18em] text-amber/90 leading-snug">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
 
-          {/* Divider */}
-          <div className="hidden sm:block w-px bg-border-dark self-stretch" />
-          <div className="sm:hidden h-px bg-border-dark" />
-
-          {/* Custom Fabrication */}
-          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:px-8">
-            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-off-white leading-tight">
-              Custom Fabrication<br />
-              <span className="text-steel">Iron · Steel · Glass · Aluminium</span>
-            </span>
-          </div>
-
-          {/* Divider */}
-          <div className="hidden sm:block w-px bg-border-dark self-stretch" />
-          <div className="sm:hidden h-px bg-border-dark" />
-
-          {/* Districts Served */}
-          <div className="flex-1 flex items-center gap-4 py-5 sm:py-6 sm:pl-8">
-            <span className="font-heading text-[11px] font-700 uppercase tracking-[0.15em] text-off-white leading-tight">
-              Serving<br />
-              <span className="text-amber">Gorakhpur · Kushinagar · Deoria</span>
-            </span>
-          </div>
+      {/* Smooth Continuous Marquee Ticker */}
+      <div className="bg-rust text-white py-3 overflow-hidden select-none">
+        <div className="animate-marquee flex items-center gap-10">
+          {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
+            <div key={idx} className="flex items-center gap-10 shrink-0">
+              <span className="font-heading text-sm font-800 uppercase tracking-[0.2em]">
+                {item}
+              </span>
+              <span className="w-1.5 h-1.5 rotate-45 bg-amber" />
+            </div>
+          ))}
         </div>
       </div>
     </section>
