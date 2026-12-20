@@ -8,35 +8,35 @@ import { useLanguage } from "./LanguageContext";
 
 const SERVICE_META = [
   {
-    image: "/images/nice-gate.jpg",
+    image: "/images/nice-gate.webp",
     span: "md:col-span-6",
     aspect: "aspect-[16/10]",
     width: 1200,
     height: 750,
   },
   {
-    image: "/images/gallery-steel-structure.jpg",
+    image: "/images/gallery-steel-structure.webp",
     span: "md:col-span-6",
     aspect: "aspect-[16/10]",
     width: 1200,
     height: 750,
   },
   {
-    image: "/images/gallery-steel-grill.jpg",
+    image: "/images/gallery-steel-grill.webp",
     span: "md:col-span-4",
     aspect: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    image: "/images/gallery-aluminium-window.jpg",
+    image: "/images/gallery-aluminium-window.webp",
     span: "md:col-span-4",
     aspect: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    image: "/images/gallery-glass-railing.jpg",
+    image: "/images/gallery-glass-railing.webp",
     span: "md:col-span-4",
     aspect: "aspect-[4/3]",
     width: 800,

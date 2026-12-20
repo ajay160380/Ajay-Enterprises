@@ -196,11 +196,24 @@ h1, h2, h3, h4, h5, h6 {
   animation: shimmer 0.85s ease forwards;
 }
 
+@media (max-width: 767px) {
+  .animate-marquee,
+  .animate-kenburns {
+    animation: none !important;
+  }
+  .hero-parallax-layer {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-kenburns,
   .animate-pulse-ring {
-    animation: none;
+    animation: none !important;
+  }
+  .hero-parallax-layer {
+    transform: none !important;
   }
 }
 

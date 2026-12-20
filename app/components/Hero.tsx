@@ -29,13 +29,14 @@ export default function Hero() {
         className="hero-parallax-layer absolute inset-0 z-0"
       >
         <Image
-          src="/images/hero-worker-grinding.jpg"
+          src="/images/hero-worker-grinding.webp"
           alt={`${BUSINESS.name} ${BUSINESS.address.city} — custom steel and metal fabrication workshop`}
-          fill
+          width={1376}
+          height={768}
           priority
-          className="object-cover object-[72%_center] animate-kenburns"
+          className="w-full h-full object-cover object-[72%_center] animate-kenburns"
           sizes="100vw"
-          quality={90}
+          quality={85}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0D] via-[#0B0B0D]/72 to-[#0B0B0D]/15" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0D] via-transparent to-[#0B0B0D]/45" />

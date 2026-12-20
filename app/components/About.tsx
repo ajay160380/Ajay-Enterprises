@@ -64,7 +64,7 @@ export default function About() {
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden shadow-2xl border-4 border-white">
               <Image
-                src="/images/gallery-steel-structure.jpg"
+                src="/images/gallery-steel-structure.webp"
                 alt={`${BUSINESS.name} custom steel fabrication workshop`}
                 width={900}
                 height={1125}

@@ -14,12 +14,12 @@ export default function BrandLogo({ size = "header" }: { size?: "header" | "foot
         }`}
       >
         <Image
-          src="/images/ae-brand-mark.png"
+          src="/images/ae-brand-mark.webp"
           alt="Ajay Enterprises Emblem"
-          fill
+          width={isFooter ? 48 : 40}
+          height={isFooter ? 38 : 32}
           priority
-          sizes={isFooter ? "48px" : "40px"}
-          className="object-contain"
+          className="w-full h-full object-contain"
         />
       </div>
 
