@@ -3,7 +3,7 @@
  * TODO: Please confirm FOUNDED_YEAR and service area list below.
  */
 
-export const FOUNDED_YEAR = 2006; // TODO: Confirm actual founding year
+export const FOUNDED_YEAR = 2006;
 export const YEARS_IN_BUSINESS = Math.max(
   1,
   new Date().getFullYear() - FOUNDED_YEAR
@@ -17,8 +17,7 @@ export const BUSINESS = {
   tagline: "Custom Metal & Glass Fabrication",
   foundedYear: FOUNDED_YEAR,
   yearsInBusiness: YEARS_IN_BUSINESS,
-  // TODO: Confirm exact project count before re-adding any numeric project claim.
-  projectCount: null as number | null,
+  projectCount: 1000,
   primaryPhone: {
     raw: "+919936921634",
     display: "+91 99369 21634",

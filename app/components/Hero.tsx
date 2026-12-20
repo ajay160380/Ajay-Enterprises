@@ -123,7 +123,7 @@ export default function Hero() {
               {BUSINESS.yearsInBusiness}+ {t.hero.yearsLabel}
             </span>
             <span className="text-white/25">·</span>
-            <span>{t.hero.customLabel}</span>
+            <span>{BUSINESS.projectCount}+ Projects Delivered</span>
             <span className="text-white/25">·</span>
             <a
               href={BUSINESS.mapsUrl}

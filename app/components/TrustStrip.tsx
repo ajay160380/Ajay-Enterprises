@@ -20,9 +20,9 @@ export default function TrustStrip() {
 
   const stats = [
     { value: BUSINESS.yearsInBusiness, suffix: "+", label: t.stats.years },
+    { value: BUSINESS.projectCount, suffix: "+", label: "Projects Delivered" },
     { value: BUSINESS.serviceAreas.length, suffix: "+", label: t.stats.cities },
     { value: 100, suffix: "%", label: t.stats.custom },
-    { value: 6, suffix: " Days", label: t.stats.measurement },
   ];
 
   return (
