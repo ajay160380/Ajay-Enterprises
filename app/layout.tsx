@@ -48,6 +48,21 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: BUSINESS.name,
+    images: [
+      {
+        url: "/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${BUSINESS.name} — Custom Metal & Glass Fabrication Workshop in Gorakhpur`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${BUSINESS.name} — Custom Fabrication in Gorakhpur`,
+    description:
+      "Custom iron gates, grills, aluminium windows, SS & glass railings, and steel sheds in Gorakhpur.",
+    images: ["/images/og-image.jpg"],
   },
   robots: {
     index: true,
@@ -92,7 +107,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       opens: BUSINESS.hours.opens,
       closes: BUSINESS.hours.closes,
     },
-    image: `${SITE_URL}/images/hero-worker-grinding.jpg`,
+    image: `${SITE_URL}/images/hero-worker-grinding.webp`,
   };
 
   return (
