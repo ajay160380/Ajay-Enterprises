@@ -1,136 +1,127 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { Reveal } from "./MotionPrimitives";
 
-const CATEGORIES = [
+const SERVICES = [
   {
-    title: "Iron Gates",
-    desc: "Heavy-duty custom gates engineered for security and built to last generations. From ornamental residential entrances to industrial-grade compound gates.",
+    title: "Iron Main Gates",
+    subtitle: "Custom residential & heavy sliding gates",
     image: "/images/nice-gate.jpg",
+    span: "md:col-span-6",
+    aspect: "aspect-[16/10]",
   },
   {
-    title: "Iron Grills",
-    desc: "Security grills and decorative jali work for windows, balconies, and boundaries. Custom patterns to match your home's character.",
+    title: "Structural Steel & Sheds",
+    subtitle: "Warehouse sheds, trusses & frameworks",
+    image: "/images/gallery-steel-structure.jpg",
+    span: "md:col-span-6",
+    aspect: "aspect-[16/10]",
+  },
+  {
+    title: "Iron Grills & Jali",
+    subtitle: "Window & balcony safety designs",
     image: "/images/gallery-steel-grill.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
   },
   {
-    title: "Window Frames",
-    desc: "Aluminium sliding windows, hinged casements, and fixed-glass frames. Modern profiles that seal tight against dust and weather.",
+    title: "Aluminium Windows",
+    subtitle: "Dust & weather-sealed sliding frames",
     image: "/images/gallery-aluminium-window.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
   },
   {
     title: "SS & Glass Railings",
-    desc: "Stainless steel and toughened glass railings for balconies, staircases, and terraces. Sleek, modern, and maintenance-free.",
+    subtitle: "Modern balcony & staircase railings",
     image: "/images/gallery-glass-railing.jpg",
-  },
-  {
-    title: "Structural Steel",
-    desc: "Warehouse sheds, roof trusses, and commercial steel frameworks. Fabricated for extreme load-bearing and safety compliance.",
-    image: "/images/gallery-steel-structure.jpg",
+    span: "md:col-span-4",
+    aspect: "aspect-[4/3]",
   },
 ];
 
 export default function Services() {
-  const featured = CATEGORIES[0];
-  const secondary = CATEGORIES.slice(1, 3);
-  const tertiary = CATEGORIES.slice(3);
-
   return (
-    <section
-      id="services"
-      className="py-16 lg:py-24 bg-bg relative"
-    >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — left-aligned, no eyebrow */}
-        <div className="max-w-2xl mb-12 lg:mb-16">
-          <h2 className="headline-section text-charcoal mb-4">
-            What We Build
-          </h2>
-          <p className="text-text-secondary font-body body-lg">
-            Every piece is custom-measured, fabricated in our workshop, and
-            installed on-site. No off-the-shelf work — only precision-built
-            solutions.
-          </p>
+    <section id="services" className="py-24 lg:py-32 bg-bg relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Clean Editorial Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 lg:mb-16">
+          <Reveal className="max-w-xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-8 h-[1.5px] bg-rust" />
+              <span className="text-[11px] font-body font-semibold uppercase tracking-[0.24em] text-rust">
+                What We Build
+              </span>
+            </div>
+            <h2 className="headline-section text-charcoal">
+              Our Services
+            </h2>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <a
+              href="https://wa.me/916386616267?text=Hi%20Ajay%20Enterprises%2C%20please%20share%20rates%20and%20designs%20for%20your%20services."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-charcoal hover:text-rust font-body text-xs font-semibold uppercase tracking-[0.16em] border-b border-charcoal/30 hover:border-rust pb-1 transition-colors"
+            >
+              Ask Rate on WhatsApp →
+            </a>
+          </Reveal>
         </div>
 
-        {/* Asymmetric Grid — featured card large, others varied */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        {/* Clean, Airy Uncluttered Grid — Zero Text Over Photos */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10 lg:gap-x-8 lg:gap-y-12">
+          {SERVICES.map((service, i) => {
+            const waText = encodeURIComponent(
+              `Hello Ajay Enterprises, I want a quote for ${service.title}.`
+            );
+            return (
+              <motion.a
+                key={service.title}
+                href={`https://wa.me/916386616267?text=${waText}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{
+                  duration: 0.6,
+                  delay: i * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`${service.span} group block`}
+              >
+                {/* Pure, Unobstructed Photo */}
+                <div className={`relative ${service.aspect} w-full overflow-hidden rounded-lg bg-panel`}>
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 45vw"
+                  />
+                </div>
 
-          {/* Featured: Iron Gates — large, 7 cols */}
-          <div className="lg:col-span-7 lg:row-span-2 group relative overflow-hidden cursor-pointer" style={{ minHeight: "480px" }}>
-            <Image
-              src={featured.image}
-              alt={featured.title}
-              fill
-              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-            />
-            <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(28,28,30,0.85) 100%)" }} />
-            <div className="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="accent-bar h-6" />
-                <span className="eyebrow text-amber">Featured</span>
-              </div>
-              <h3 className="font-heading text-2xl lg:text-3xl font-800 text-off-white tracking-tight mb-2 uppercase">
-                {featured.title}
-              </h3>
-              <p className="text-off-white/70 font-body text-sm leading-relaxed max-w-md">
-                {featured.desc}
-              </p>
-            </div>
-          </div>
-
-          {/* Secondary row: 2 cards, 5 cols */}
-          {secondary.map((cat) => (
-            <div
-              key={cat.title}
-              className="lg:col-span-5 group relative overflow-hidden cursor-pointer"
-              style={{ minHeight: "232px" }}
-            >
-              <Image
-                src={cat.image}
-                alt={cat.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                sizes="(max-width: 1024px) 100vw, 42vw"
-              />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(28,28,30,0.85) 100%)" }} />
-              <div className="absolute bottom-0 left-0 right-0 p-5 lg:p-6">
-                <h3 className="font-heading text-lg lg:text-xl font-700 text-off-white tracking-tight mb-1.5 uppercase">
-                  {cat.title}
-                </h3>
-                <p className="text-off-white/60 font-body text-sm leading-relaxed line-clamp-2">
-                  {cat.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-
-          {/* Tertiary row: 2 cards split across full width */}
-          {tertiary.map((cat, i) => (
-            <div
-              key={cat.title}
-              className={`${i === 0 ? "lg:col-span-5" : "lg:col-span-7"} group relative overflow-hidden cursor-pointer`}
-              style={{ minHeight: "220px" }}
-            >
-              <Image
-                src={cat.image}
-                alt={cat.title}
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, transparent 0%, rgba(28,28,30,0.85) 100%)" }} />
-              <div className="absolute bottom-0 left-0 right-0 p-5 lg:p-6">
-                <h3 className="font-heading text-lg lg:text-xl font-700 text-off-white tracking-tight mb-1.5 uppercase">
-                  {cat.title}
-                </h3>
-                <p className="text-off-white/60 font-body text-sm leading-relaxed line-clamp-2">
-                  {cat.desc}
-                </p>
-              </div>
-            </div>
-          ))}
+                {/* Minimal Caption Below Photo */}
+                <div className="pt-4 pb-1 flex items-start justify-between gap-4 border-b border-charcoal/10 group-hover:border-rust/50 transition-colors">
+                  <div>
+                    <h3 className="font-heading text-2xl font-700 text-charcoal uppercase tracking-tight group-hover:text-rust transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-text-secondary font-body text-sm mt-1 pb-3">
+                      {service.subtitle}
+                    </p>
+                  </div>
+                  <span className="mt-1.5 font-body text-xs font-semibold uppercase tracking-[0.14em] text-charcoal/50 group-hover:text-rust whitespace-nowrap transition-colors">
+                    Quote →
+                  </span>
+                </div>
+              </motion.a>
+            );
+          })}
         </div>
       </div>
     </section>

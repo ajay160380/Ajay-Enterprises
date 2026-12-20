@@ -1,65 +1,78 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { Reveal } from "./MotionPrimitives";
+
 const REASONS = [
   {
     num: "01",
-    title: "30+ Years, Hands-On",
-    desc: "Three decades of fabrication experience. Every project is overseen personally — not delegated to subcontractors or middlemen.",
+    title: "20+ Years, Personally Supervised",
+    desc: "Two decades of hands-on fabrication. Every gate, grill & structure is inspected directly by us — no careless subcontracting.",
   },
   {
     num: "02",
-    title: "Custom-Built to Your Measurements",
-    desc: "Nothing off-the-shelf. We fabricate to your exact specifications after on-site measurement. Every gate, every frame, every railing — made to fit.",
+    title: "Genuine Heavy-Grade Material",
+    desc: "We never compromise on gauge or weight. You get durable iron, certified steel, toughened glass & branded aluminium profiles.",
   },
   {
     num: "03",
-    title: "On-Site Visit Before Quoting",
-    desc: "Our team comes to you, measures the space, and gives you an honest quote. No guesswork, no inflated estimates, no surprises on delivery day.",
+    title: "Free On-Site Measurement & Quote",
+    desc: "We visit your property, take accurate measurements, and give you a fair, clear price upfront with zero hidden charges.",
   },
   {
     num: "04",
-    title: "Direct Access, No Middleman",
-    desc: "Talk directly to us on WhatsApp or phone. No call centres, no email-only support. You get a real person who knows your project.",
+    title: "Direct Owner Access on WhatsApp",
+    desc: "Speak straight to the workshop owner on call or WhatsApp — fast updates, photo progress, and instant support.",
   },
   {
     num: "05",
-    title: "Gorakhpur · Kushinagar · Deoria",
-    desc: "We serve the entire tri-district area with on-site installation and after-sales support. Local presence means faster response and accountability.",
+    title: "Gorakhpur · Kushinagar · Deoria & Beyond",
+    desc: "Fast local deployment and on-site installation teams across Purvanchal with dependable after-sales service.",
   },
 ];
 
 export default function WhyChooseUs() {
   return (
-    <section className="py-16 lg:py-24 bg-bg relative">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Two-column layout: left header (sticky), right reasons */}
+    <section className="py-20 lg:py-28 bg-bg relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-          {/* Left — sticky header */}
-          <div className="w-full lg:w-5/12 lg:sticky lg:top-28 lg:self-start">
+          {/* Left sticky column */}
+          <Reveal className="w-full lg:w-5/12 lg:sticky lg:top-28 lg:self-start">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-[2px] bg-rust" />
+              <span className="eyebrow">Why Us</span>
+            </div>
             <h2 className="headline-section text-charcoal mb-5">
               Why Choose<br />Ajay Enterprises
             </h2>
-            <p className="text-text-secondary font-body body-lg leading-relaxed">
-              We&apos;ve built our reputation on straightforward work — honest
-              pricing, precise fabrication, and showing up when we say we will.
+            <p className="text-text-secondary font-body body-lg leading-relaxed mb-8">
+              We&apos;ve earned the trust of 1000+ homeowners, builders, and businesses
+              through honest rates, strong welding, and keeping every promise.
             </p>
-          </div>
+            <a href="#contact" className="btn-primary btn-shine">
+              Book Free Site Visit →
+            </a>
+          </Reveal>
 
-          {/* Right — numbered reasons with ruled dividers */}
+          {/* Right animated list */}
           <div className="w-full lg:w-7/12">
             {REASONS.map((reason, i) => (
-              <div
+              <motion.div
                 key={reason.num}
-                className={`py-7 lg:py-8 ${
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className={`group py-7 lg:py-8 transition-colors hover:bg-white/60 px-4 -mx-4 rounded-sm ${
                   i < REASONS.length - 1 ? "border-b border-border" : ""
                 }`}
               >
                 <div className="flex gap-5 items-start">
-                  {/* Number marker */}
-                  <span className="font-heading text-sm font-700 text-rust tracking-wider mt-1 shrink-0 w-8">
+                  <span className="font-heading text-base font-800 text-rust bg-rust/10 border border-rust/25 px-2.5 py-1 tracking-wider shrink-0 group-hover:bg-rust group-hover:text-white transition-colors">
                     {reason.num}
                   </span>
-
                   <div>
-                    <h3 className="font-heading text-lg lg:text-xl font-700 text-charcoal tracking-tight mb-2">
+                    <h3 className="font-heading text-xl lg:text-2xl font-800 text-charcoal uppercase tracking-tight mb-1.5">
                       {reason.title}
                     </h3>
                     <p className="text-text-secondary font-body text-[15px] leading-relaxed max-w-lg">
@@ -67,7 +80,7 @@ export default function WhyChooseUs() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
