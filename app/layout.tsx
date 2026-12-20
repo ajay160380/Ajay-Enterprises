@@ -4,25 +4,26 @@ import "./globals.css";
 import WhatsAppFAB from "./components/WhatsAppFAB";
 import AiChat from "./components/AiChat";
 import SmoothScroll from "./components/SmoothScroll";
+import { ScrollProgress } from "./components/MotionPrimitives";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
 const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Ajay Enterprises — Iron, Steel, Glass & Aluminium Dealer in Gorakhpur",
   description:
-    "30+ years trusted dealer and fabricator of iron, steel, glass & aluminium in Gorakhpur, UP. Custom gates, grills, window frames, railings. Serving Gorakhpur, Kushinagar, Deoria and nearby areas.",
+    "20+ years trusted dealer and custom fabricator of iron, steel, glass & aluminium in Gorakhpur, UP. Custom main gates, grills, aluminium windows, SS & glass railings, steel sheds. Serving Gorakhpur, Kushinagar & Deoria.",
   keywords: [
     "iron dealer Gorakhpur",
     "steel supplier Gorakhpur",
@@ -41,40 +42,16 @@ export const metadata: Metadata = {
     "toughened glass partition Gorakhpur",
     "aluminium sliding window Gorakhpur",
     "iron safety door Gorakhpur",
-    "custom steel fabrication UP",
     "iron shed contractor Gorakhpur",
     "glass railing for balcony Gorakhpur",
-    "ss railing price Gorakhpur",
-    "aluminium door manufacturer Kushinagar",
-    "steel gate design Deoria",
-    "iron grill price per kg Gorakhpur",
-    "window glass shop near me",
     "structural steel fabricator Gorakhpur",
-    "iron and steel traders in Gorakhpur",
-    "aluminium composite panel work Gorakhpur",
-    "frameless glass door Gorakhpur",
-    "iron staircase fabrication Gorakhpur",
-    "steel pipes and tubes dealer Gorakhpur",
-    "metal works Gorakhpur",
-    "welding shop near me",
-    "iron window grill design Gorakhpur",
-    "glass supplier Gorakhpur",
-    "toughened glass dealer Gorakhpur",
-    "aluminium section dealer Gorakhpur",
-    "steel railing fabricator Kushinagar",
-    "iron gate manufacturer Deoria",
     "best fabricator in Purvanchal",
-    "commercial steel structures Gorakhpur",
-    "industrial iron fabrication Gorakhpur",
-    "residential gates and grills Gorakhpur",
-    "iron pipe dealer Gorakhpur",
-    "steel angle and channel supplier Gorakhpur",
-    "glass hardware dealer Gorakhpur"
+    "Siktaur Khorabar iron shop",
   ],
   openGraph: {
     title: "Ajay Enterprises — Iron, Steel, Glass & Aluminium | Gorakhpur",
     description:
-      "Trusted for 30+ years. Custom metalwork — gates, grills, window frames, railings. Serving Gorakhpur, Kushinagar & Deoria.",
+      "Trusted for 20+ years. Custom metalwork — gates, grills, window frames, railings & sheds. Serving Gorakhpur, Kushinagar & Deoria.",
     type: "website",
     locale: "en_IN",
     siteName: "Ajay Enterprises",
@@ -97,24 +74,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "LocalBusiness",
     name: "Ajay Enterprises",
     description:
-      "Iron, steel, glass & aluminium dealer and custom fabricator in Gorakhpur. 30+ years of experience in gates, grills, window frames, railings, and structural work.",
+      "Iron, steel, glass & aluminium dealer and custom fabricator in Gorakhpur. 20+ years of experience in gates, grills, window frames, railings, and structural work.",
     telephone: ["+919936921634", "+916386616267"],
     email: "arunkumar0000p@gmail.com",
+    hasMap: "https://maps.app.goo.gl/TfvU4nmFBENG8Ln59",
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Siktaur, Khorabar",
       addressLocality: "Gorakhpur",
       addressRegion: "Uttar Pradesh",
+      postalCode: "273010",
       addressCountry: "IN",
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "26.7606",
-      longitude: "83.3732",
+      latitude: "26.7052941",
+      longitude: "83.4197232",
     },
     areaServed: [
       { "@type": "City", name: "Gorakhpur" },
       { "@type": "City", name: "Kushinagar" },
       { "@type": "City", name: "Deoria" },
+      { "@type": "City", name: "Maharajganj" },
+      { "@type": "City", name: "Basti" },
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -130,7 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       closes: "19:00",
     },
     priceRange: "$$",
-    image: "/images/hero.jpg",
+    image: "/images/hero-worker-grinding.jpg",
   };
 
   return (
@@ -145,6 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-full flex flex-col antialiased">
+        <ScrollProgress />
         <SmoothScroll>
           {children}
           <WhatsAppFAB />
