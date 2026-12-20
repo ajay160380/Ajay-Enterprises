@@ -1,73 +1,94 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Reveal } from "./MotionPrimitives";
 
 const FAQS = [
   {
-    q: "Do you install the products on-site?",
-    a: "Yes. Our team handles both the fabrication in our workshop and the final installation at your site to ensure a perfect fit and structural integrity.",
+    q: "Do you handle both fabrication and on-site installation?",
+    a: "Yes. Our workshop fabricates everything custom to your size, and our own installation team fits it cleanly at your home, shop, or site.",
   },
   {
-    q: "Do you travel to Kushinagar or Deoria for work?",
-    a: "Yes, we regularly serve clients in Kushinagar, Deoria, and other nearby districts surrounding Gorakhpur.",
+    q: "Do you provide free site visit & measurement?",
+    a: "Yes! Once you call or WhatsApp your basic requirement, we schedule a free measurement visit in Gorakhpur and nearby areas before giving you the final quote.",
   },
   {
-    q: "How long does custom fabrication take?",
-    a: "Timelines depend on the scale of the project. A standard iron gate might take 7-10 days, while large structural steel frameworks are scheduled based on material availability and design complexity.",
+    q: "Do you travel to Kushinagar, Deoria or nearby districts?",
+    a: "Yes, we regularly complete residential and commercial projects across Kushinagar, Deoria, Maharajganj, Basti, Sant Kabir Nagar & Siddharthnagar.",
   },
   {
-    q: "Do you provide free measurement visits?",
-    a: "Yes. Once we understand your basic requirements over a call or WhatsApp, we can schedule a free site visit for precise measurements before providing a final quote.",
+    q: "How long does a gate, grill, or railing project take?",
+    a: "Standard iron gates & grills typically take 7–10 days. Aluminium windows & glass railings are quick, while large structural steel sheds follow a clear agreed schedule.",
+  },
+  {
+    q: "How can I get the fastest price estimate?",
+    a: "Just click any WhatsApp button on this site, send a photo or approximate size of your space, and we will reply quickly with design options and honest pricing.",
   },
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-16 lg:py-24 bg-charcoal relative">
-      <div className="absolute inset-0 texture-industrial pointer-events-none" />
+    <section className="py-20 lg:py-28 bg-obsidian relative overflow-hidden">
+      <div className="absolute inset-0 texture-industrial opacity-50 pointer-events-none" />
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="mb-10 lg:mb-14">
-          <h2 className="headline-section text-off-white">
-            Common Questions
-          </h2>
-        </div>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <Reveal className="mb-12 text-center">
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-10 h-[2px] bg-rust" />
+            <span className="eyebrow">FAQ</span>
+            <div className="w-10 h-[2px] bg-rust" />
+          </div>
+          <h2 className="headline-section text-white">Common Questions</h2>
+        </Reveal>
 
-        {/* Accordion items */}
-        <div>
+        <div className="space-y-3">
           {FAQS.map((faq, i) => {
             const isOpen = openIndex === i;
             return (
               <div
-                key={i}
-                className={`border-b border-border-dark ${i === 0 ? "border-t" : ""}`}
+                key={faq.q}
+                className={`border transition-colors duration-300 ${
+                  isOpen
+                    ? "border-rust bg-panel-dark"
+                    : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                }`}
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between py-5 text-left group"
+                  className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className="font-heading text-base lg:text-lg font-700 text-off-white pr-8 tracking-tight group-hover:text-rust transition-colors">
+                  <span className="font-heading text-lg lg:text-xl font-700 text-white tracking-wide">
                     {faq.q}
                   </span>
-                  <span
-                    className={`text-steel text-xl shrink-0 transition-transform duration-200 ${
-                      isOpen ? "rotate-45" : ""
+                  <motion.span
+                    animate={{ rotate: isOpen ? 45 : 0 }}
+                    transition={{ duration: 0.25 }}
+                    className={`text-2xl font-light shrink-0 leading-none ${
+                      isOpen ? "text-amber" : "text-rust"
                     }`}
                   >
                     +
-                  </span>
+                  </motion.span>
                 </button>
-                {isOpen && (
-                  <div className="pb-5">
-                    <p className="text-steel font-body text-[15px] leading-relaxed max-w-lg">
-                      {faq.a}
-                    </p>
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="px-6 pb-6 text-steel font-body text-[15px] leading-relaxed border-t border-white/10 pt-4">
+                        {faq.a}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
