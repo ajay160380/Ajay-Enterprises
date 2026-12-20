@@ -11,9 +11,9 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 100
         && request.resource.data.phone is string
         && request.resource.data.phone.matches('^[6-9][0-9]{9}$')
-        && request.resource.data.service is string
-        && request.resource.data.service.size() >= 1
-        && request.resource.data.service.size() <= 100
+        && request.resource.data['service'] is string
+        && request.resource.data['service'].size() >= 1
+        && request.resource.data['service'].size() <= 100
         && request.resource.data.details is string
         && request.resource.data.details.size() <= 1000
         && request.resource.data.timestamp is timestamp;
