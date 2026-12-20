@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import WhatsAppFAB from "./components/WhatsAppFAB";
-import AiChat from "./components/AiChat";
+import AiChatLoader from "./components/AiChatLoader";
 import SmoothScroll from "./components/SmoothScroll";
 import { ScrollProgress } from "./components/MotionPrimitives";
+import { LanguageProvider } from "./components/LanguageContext";
+import { BUSINESS, SITE_URL } from "@/data/business";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
@@ -21,40 +23,31 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ajay Enterprises — Iron, Steel, Glass & Aluminium Dealer in Gorakhpur",
+  metadataBase: new URL(SITE_URL),
+  title: `${BUSINESS.name} — Custom Metal & Glass Fabrication in Gorakhpur`,
   description:
-    "20+ years trusted dealer and custom fabricator of iron, steel, glass & aluminium in Gorakhpur, UP. Custom main gates, grills, aluminium windows, SS & glass railings, steel sheds. Serving Gorakhpur, Kushinagar & Deoria.",
+    "Custom fabrication workshop in Siktaur, Khorabar, Gorakhpur for iron main gates, grills, aluminium windows, SS & toughened glass railings, and steel sheds.",
   keywords: [
-    "iron dealer Gorakhpur",
-    "steel supplier Gorakhpur",
-    "aluminium fabrication Gorakhpur",
-    "glass work Gorakhpur",
+    "custom fabrication Gorakhpur",
     "iron gate manufacturer Gorakhpur",
-    "steel grill fabricator Gorakhpur",
-    "aluminium window frame Gorakhpur",
-    "iron steel supplier Kushinagar",
-    "aluminium glass work Deoria",
-    "metal fabrication near me",
-    "Ajay Enterprises Gorakhpur",
-    "best iron shop in Gorakhpur",
-    "top steel dealer Gorakhpur",
+    "iron grill fabricator Gorakhpur",
+    "aluminium window fabrication Gorakhpur",
     "stainless steel railing Gorakhpur",
-    "toughened glass partition Gorakhpur",
-    "aluminium sliding window Gorakhpur",
-    "iron safety door Gorakhpur",
-    "iron shed contractor Gorakhpur",
-    "glass railing for balcony Gorakhpur",
-    "structural steel fabricator Gorakhpur",
-    "best fabricator in Purvanchal",
-    "Siktaur Khorabar iron shop",
+    "toughened glass railing Gorakhpur",
+    "structural steel shed fabrication Gorakhpur",
+    "metal fabrication workshop Gorakhpur",
+    "Ajay Enterprises Gorakhpur",
+    "custom gates Kushinagar",
+    "fabrication workshop Deoria",
+    "Siktaur Khorabar fabrication",
   ],
   openGraph: {
-    title: "Ajay Enterprises — Iron, Steel, Glass & Aluminium | Gorakhpur",
+    title: `${BUSINESS.name} — Custom Metal & Glass Fabrication | Gorakhpur`,
     description:
-      "Trusted for 20+ years. Custom metalwork — gates, grills, window frames, railings & sheds. Serving Gorakhpur, Kushinagar & Deoria.",
+      "Custom gates, grills, aluminium windows, SS & glass railings, and steel sheds fabricated & installed in Gorakhpur, Kushinagar & Deoria.",
     type: "website",
     locale: "en_IN",
-    siteName: "Ajay Enterprises",
+    siteName: BUSINESS.name,
   },
   robots: {
     index: true,
@@ -72,47 +65,34 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Ajay Enterprises",
+    name: BUSINESS.name,
     description:
-      "Iron, steel, glass & aluminium dealer and custom fabricator in Gorakhpur. 20+ years of experience in gates, grills, window frames, railings, and structural work.",
-    telephone: ["+919936921634", "+916386616267"],
-    email: "arunkumar0000p@gmail.com",
-    hasMap: "https://maps.app.goo.gl/TfvU4nmFBENG8Ln59",
+      "Custom fabrication and installation workshop in Gorakhpur specializing in iron main gates, grills, aluminium windows, SS & glass railings, and structural steel sheds.",
+    url: SITE_URL,
+    telephone: [BUSINESS.primaryPhone.raw, BUSINESS.secondaryPhone.raw],
+    email: BUSINESS.email,
+    hasMap: BUSINESS.mapsUrl,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Siktaur, Khorabar",
-      addressLocality: "Gorakhpur",
-      addressRegion: "Uttar Pradesh",
-      postalCode: "273010",
-      addressCountry: "IN",
+      streetAddress: BUSINESS.address.street,
+      addressLocality: BUSINESS.address.city,
+      addressRegion: BUSINESS.address.state,
+      postalCode: BUSINESS.address.postalCode,
+      addressCountry: BUSINESS.address.country,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "26.7052941",
-      longitude: "83.4197232",
+      latitude: BUSINESS.geo.lat,
+      longitude: BUSINESS.geo.lng,
     },
-    areaServed: [
-      { "@type": "City", name: "Gorakhpur" },
-      { "@type": "City", name: "Kushinagar" },
-      { "@type": "City", name: "Deoria" },
-      { "@type": "City", name: "Maharajganj" },
-      { "@type": "City", name: "Basti" },
-    ],
+    areaServed: BUSINESS.serviceAreas.map((name) => ({ "@type": "City", name })),
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ],
-      opens: "09:00",
-      closes: "19:00",
+      dayOfWeek: [...BUSINESS.hours.dayOfWeek],
+      opens: BUSINESS.hours.opens,
+      closes: BUSINESS.hours.closes,
     },
-    priceRange: "$$",
-    image: "/images/hero-worker-grinding.jpg",
+    image: `${SITE_URL}/images/hero-worker-grinding.jpg`,
   };
 
   return (
@@ -127,12 +107,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-full flex flex-col antialiased">
-        <ScrollProgress />
-        <SmoothScroll>
-          {children}
-          <WhatsAppFAB />
-          <AiChat />
-        </SmoothScroll>
+        <LanguageProvider>
+          <ScrollProgress />
+          <SmoothScroll>
+            {children}
+            <WhatsAppFAB />
+            <AiChatLoader />
+          </SmoothScroll>
+        </LanguageProvider>
       </body>
     </html>
   );

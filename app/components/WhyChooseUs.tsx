@@ -2,69 +2,43 @@
 
 import { motion } from "framer-motion";
 import { Reveal } from "./MotionPrimitives";
-
-const REASONS = [
-  {
-    num: "01",
-    title: "20+ Years, Personally Supervised",
-    desc: "Two decades of hands-on fabrication. Every gate, grill & structure is inspected directly by us — no careless subcontracting.",
-  },
-  {
-    num: "02",
-    title: "Genuine Heavy-Grade Material",
-    desc: "We never compromise on gauge or weight. You get durable iron, certified steel, toughened glass & branded aluminium profiles.",
-  },
-  {
-    num: "03",
-    title: "Free On-Site Measurement & Quote",
-    desc: "We visit your property, take accurate measurements, and give you a fair, clear price upfront with zero hidden charges.",
-  },
-  {
-    num: "04",
-    title: "Direct Owner Access on WhatsApp",
-    desc: "Speak straight to the workshop owner on call or WhatsApp — fast updates, photo progress, and instant support.",
-  },
-  {
-    num: "05",
-    title: "Gorakhpur · Kushinagar · Deoria & Beyond",
-    desc: "Fast local deployment and on-site installation teams across Purvanchal with dependable after-sales service.",
-  },
-];
+import { useLanguage } from "./LanguageContext";
 
 export default function WhyChooseUs() {
+  const { t } = useLanguage();
+
   return (
     <section className="py-20 lg:py-28 bg-bg relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-          {/* Left sticky column */}
           <Reveal className="w-full lg:w-5/12 lg:sticky lg:top-28 lg:self-start">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-[2px] bg-rust" />
-              <span className="eyebrow">Why Us</span>
+              <span className="eyebrow">{t.why.eyebrow}</span>
             </div>
             <h2 className="headline-section text-charcoal mb-5">
-              Why Choose<br />Ajay Enterprises
+              {t.why.heading1}
+              <br />
+              {t.why.heading2}
             </h2>
             <p className="text-text-secondary font-body body-lg leading-relaxed mb-8">
-              We&apos;ve earned the trust of 1000+ homeowners, builders, and businesses
-              through honest rates, strong welding, and keeping every promise.
+              {t.why.subtitle}
             </p>
             <a href="#contact" className="btn-primary btn-shine">
-              Book Free Site Visit →
+              {t.why.cta}
             </a>
           </Reveal>
 
-          {/* Right animated list */}
           <div className="w-full lg:w-7/12">
-            {REASONS.map((reason, i) => (
+            {t.why.reasons.map((reason, i) => (
               <motion.div
                 key={reason.num}
-                initial={{ opacity: 0, x: 24 }}
+                initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: "some" }}
-                transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.55, delay: i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className={`group py-7 lg:py-8 transition-colors hover:bg-white/60 px-4 -mx-4 rounded-sm ${
-                  i < REASONS.length - 1 ? "border-b border-border" : ""
+                  i < t.why.reasons.length - 1 ? "border-b border-border" : ""
                 }`}
               >
                 <div className="flex gap-5 items-start">

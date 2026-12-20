@@ -1,33 +1,35 @@
 "use client";
 
 import { CountUp } from "./MotionPrimitives";
-
-const STATS = [
-  { value: 20, suffix: "+", label: "Years Experience" },
-  { value: 1000, suffix: "+", label: "Projects Delivered" },
-  { value: 7, suffix: "+", label: "Cities Served" },
-  { value: 100, suffix: "%", label: "Custom Fabrication" },
-];
+import { BUSINESS } from "@/data/business";
+import { useLanguage } from "./LanguageContext";
 
 const TICKER_ITEMS = [
   "Iron Main Gates",
   "Security Grills & Jali",
   "Structural Steel Sheds",
-  "Aluminium Sliding Windows",
+  "Aluminium Windows",
   "Toughened Glass Railings",
   "Stainless Steel Railings",
-  "Glass Partitions & Doors",
-  "Commercial Fabrication",
-  "Free Site Measurement",
+  "Custom Fabrication",
+  "On-Site Measurement",
 ];
 
 export default function TrustStrip() {
+  const { t } = useLanguage();
+
+  const stats = [
+    { value: BUSINESS.yearsInBusiness, suffix: "+", label: t.stats.years },
+    { value: BUSINESS.serviceAreas.length, suffix: "+", label: t.stats.cities },
+    { value: 100, suffix: "%", label: t.stats.custom },
+    { value: 6, suffix: " Days", label: t.stats.measurement },
+  ];
+
   return (
     <section className="relative z-20 bg-obsidian border-y border-white/10">
-      {/* Animated Stats Row */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-white/10">
-          {STATS.map((stat) => (
+          {stats.map((stat) => (
             <div
               key={stat.label}
               className="py-7 lg:py-9 px-4 sm:px-8 text-center lg:text-left flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-4"
@@ -43,8 +45,8 @@ export default function TrustStrip() {
         </div>
       </div>
 
-      {/* Smooth Continuous Marquee Ticker */}
-      <div className="bg-rust text-white py-3 overflow-hidden select-none">
+      {/* Marquee hidden on mobile (<768px) and respects prefers-reduced-motion */}
+      <div className="hidden md:block bg-rust text-white py-3 overflow-hidden select-none">
         <div className="animate-marquee flex items-center gap-10">
           {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
             <div key={idx} className="flex items-center gap-10 shrink-0">
