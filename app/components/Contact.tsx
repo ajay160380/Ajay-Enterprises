@@ -14,7 +14,7 @@ const SERVICE_OPTIONS = [
 
 const MAPS_URL = "https://maps.app.goo.gl/TfvU4nmFBENG8Ln59";
 const MAP_EMBED_URL =
-  "https://www.google.com/maps?q=26.7052941,83.4197232&z=17&output=embed";
+  "https://maps.google.com/maps?q=Ajay+enterprises,+Siktaur,+Khorabar,+Gorakhpur,+273010&ll=26.7052941,83.4197232&z=17&output=embed";
 
 export default function Contact() {
   const [name, setName] = useState("");
