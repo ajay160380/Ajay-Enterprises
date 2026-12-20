@@ -1,36 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import BrandLogo from "./BrandLogo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [views, setViews] = useState<number | null>(null);
-
-  useEffect(() => {
-    const hasViewed = sessionStorage.getItem("ajay_has_viewed");
-
-    if (!hasViewed) {
-      fetch("/api/views", { method: "POST" })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.displayViews !== undefined) {
-            setViews(data.displayViews);
-            sessionStorage.setItem("ajay_has_viewed", "true");
-          }
-        })
-        .catch(() => {});
-    } else {
-      fetch("/api/views")
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.displayViews !== undefined) {
-            setViews(data.displayViews);
-          }
-        })
-        .catch(() => {});
-    }
-  }, []);
 
   return (
     <footer className="relative bg-obsidian overflow-hidden border-t border-white/10">
@@ -139,16 +112,9 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 mt-14 pt-7 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <p className="font-body text-steel/70 text-xs">
-              &copy; {currentYear} Ajay Enterprises, Gorakhpur. All rights reserved.
-            </p>
-            {views !== null && (
-              <span className="font-body text-[10px] text-steel/30 select-none">
-                v{views}
-              </span>
-            )}
-          </div>
+          <p className="font-body text-steel/70 text-xs">
+            &copy; {currentYear} Ajay Enterprises, Gorakhpur. All rights reserved.
+          </p>
           <a
             href="#"
             className="font-heading text-steel hover:text-rust text-[11px] font-800 uppercase tracking-[0.2em] transition-colors"
